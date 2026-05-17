@@ -1,0 +1,47 @@
+parte 1
+
+    ticket 1: 
+    1- 
+    2-
+
+
+
+    ticket 2: 
+    1- no habia un detonate dentro de la factura la cual ejecutara el cron y asi actualizar los datos del cliente
+    2- herenccia de la funcion action_post de la factura y llamando dentro  el cron
+
+    ticket 3:
+
+    1- falta de _auto=False en la clase donde se hereda el modelo res.partner 
+    2- se asigno el atributo _auto = False en la clase heredada y uso del metodo _auto_init() con sentencia sql asignando valores por defecto a los campos payment_status y payment_behavior_rating
+
+
+    ticket 4:
+    1- en la funcion paid_period y on_time_period se estaban multiplicando
+    2- ajuste el metodo para que la operacion fuera correcta on_time_period dividido entre paid_period
+
+
+    ticket 5:
+    1-
+    2-
+
+    tickket 6:
+    1- campos payment_behavior_score y payment_timing_score estaban invertidos en la funcion calculate_credit_score 
+    2- se colocaron los campos en la posicion correcta del calculo (payment_timing_score * 0.4) + (payment_behavior_score * 0.6)
+
+
+
+parte 2
+
+nota= el prefijo _ (guion bajo) en odoo implica una funcion privada que impide llamarla desde botonnes en vista xml alternativa seria anidar la funcion a unaa accion de servidor contextual o anidar el metodo _calculate_payment_behavior en una nueva funcion sin el _
+
+                <header>
+                <button name="_calculate_payment_behavior" string="" attrs="{'invisible': [('move_type', '=', 'out_invoice'),('state','=','Posted')]}" groups="account.group_account_manager"/>
+                 </header>
+
+
+parte 3
+    1- como se menciono anteriormente en la instruccion, la base de datos de produccion contiene al rrededor de 50000 clientes, el campo risk_level al ser almacenado es riesgo inminente de tmeout al instalar la actualizacion por lo que requiere llamado en _auto_init()
+
+
+parte 4: 
